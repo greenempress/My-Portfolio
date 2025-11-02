@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent-purple': '#8B5CF6',
+                        'accent-pink': '#EC4899',
+                        'accent-blue': '#06B6D4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899, #06B6D4);
+            padding: 2px;
+            border-radius: 12px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/90 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold gradient-text">Portfolio</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link hover:text-accent-purple">Home</a>
+                    <a href="#projects" class="nav-link hover:text-accent-pink">Projects</a>
+                    <a href="#about" class="nav-link hover:text-accent-blue">About</a>
+                    <a href="#contact" class="nav-link hover:text-accent-purple">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="#home" class="block py-2 hover:text-accent-purple">Home</a>
+                <a href="#projects" class="block py-2 hover:text-accent-pink">Projects</a>
+                <a href="#about" class="block py-2 hover:text-accent-blue">About</a>
+                <a href="#contact" class="block py-2 hover:text-accent-purple">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="floating-animation mb-8">
+                <div class="w-32 h-32 mx-auto rounded-full gradient-border pulse-glow">
+                    <div class="w-full h-full bg-gray-800 rounded-full flex items-center justify-center">
+                        <span class="text-4xl">👨‍💻</span>
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                Hi, I'm <span class="gradient-text">Tshiamo Tshephe</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Web Developer & Designer crafting beautiful, functional digital experiences
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})" 
+                        class="px-8 py-4 bg-gradient-to-r from-accent-purple to-accent-pink rounded-lg font-semibold hover:scale-105 transition-transform">
+                    View My Work
+                </button>
+                <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" 
+                        class="px-8 py-4 border-2 border-accent-blue text-accent-blue rounded-lg font-semibold hover:bg-accent-blue hover:text-white transition-all">
+                    Get In Touch
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                My <span class="gradient-text">Projects</span>
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="card-hover bg-gray-800 rounded-xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center">
+                        <span class="text-6xl">📽</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Tribute Page</h3>
+                        <p class="text-gray-400 mb-4">An immersive tribute capturing Billie Eilish’s unique visual and musical aura.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-accent-purple/20 text-accent-purple rounded-full text-sm">HTML</span>
+                            <span class="px-3 py-1 bg-accent-pink/20 text-accent-pink rounded-full text-sm">CSS3</span>
+                            <span class="px-3 py-1 bg-accent-blue/20 text-accent-blue rounded-full text-sm">JavaScript</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://billie-eilish-page.vercel.app/" target="_blank" 
+                             class="flex-1 text-center py-2 bg-accent-purple rounded-lg hover:bg-accent-purple/80 transition-colors text-white font-medium">
+                               View Live
+                            </a>
+                            <a href="https://github.com/greenempress/Billie-Eilish-Tribute-Page" target="_blank"
+                              class="flex-1 text-center py-2 border border-gray-600 rounded-lg hover:border-accent-purple transition-colors text-gray-300 font-medium">
+                              GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card-hover bg-gray-800 rounded-xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-accent-pink to-accent-blue flex items-center justify-center">
+                        <span class="text-6xl">🎧</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Airpods Product Page</h3>
+                        <p class="text-gray-400 mb-4">A refined product showcase blending clean design with Apple’s effortless innovation.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-accent-purple/20 text-accent-purple rounded-full text-sm">HTML</span>
+                            <span class="px-3 py-1 bg-accent-pink/20 text-accent-pink rounded-full text-sm">CSS3</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://airpods-landing-page-chi.vercel.app/" target="_blank" 
+                             class="flex-1 text-center py-2 bg-accent-purple rounded-lg hover:bg-accent-purple/80 transition-colors text-white font-medium">
+                               View Live
+                            </a>
+                            <a href="https://github.com/greenempress/Airpods-Landing-page" target="_blank"
+                              class="flex-1 text-center py-2 border border-gray-600 rounded-lg hover:border-accent-purple transition-colors text-gray-300 font-medium">
+                              GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card-hover bg-gray-800 rounded-xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-accent-blue to-accent-purple flex items-center justify-center">
+                        <span class="text-6xl">📷</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Eygpt Photo Gallery</h3>
+                        <p class="text-gray-400 mb-4">A modern gallery unveiling Egypt’s rich culture through captivating imagery.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-accent-purple/20 text-accent-purple rounded-full text-sm">HTML</span>
+                            <span class="px-3 py-1 bg-accent-pink/20 text-accent-pink rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-accent-blue/20 text-accent-blue rounded-full text-sm">CSS</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://gallery-project-egypt.vercel.app/" target="_blank" 
+                             class="flex-1 text-center py-2 bg-accent-purple rounded-lg hover:bg-accent-purple/80 transition-colors text-white font-medium">
+                               View Live
+                            </a>
+                            <a href="https://github.com/greenempress/Gallery-Project--Egypt" target="_blank"
+                              class="flex-1 text-center py-2 border border-gray-600 rounded-lg hover:border-accent-purple transition-colors text-gray-300 font-medium">
+                              GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-gray-800/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                About <span class="gradient-text">Me</span>
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="w-64 h-64 mx-auto lg:mx-0 rounded-2xl gradient-border mb-8 lg:mb-0">
+                        <div class="w-full h-full bg-gray-700 rounded-2xl flex items-center justify-center">
+                            <span class="text-8xl">👋</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        I’m a passionate web developer and designer, building modern, responsive websites with 
+                        HTML, CSS, Tailwind, and JavaScript. I love turning ideas into visually appealing and 
+                        user-friendly digital experiences
+                    </p>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        When I’m not coding, I enjoy exploring design trends, experimenting in Figma, 
+                        and leveraging AI tools to enhance my development process.
+                    </p>
+                    
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">Skills & Technologies</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="bg-gray-700 rounded-lg p-4 text-center hover:bg-accent-pink/20 transition-colors">
+                            <div class="text-2xl mb-2">🟢</div>
+                            <div class="font-semibold">HTML & CSS3</div>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-4 text-center hover:bg-accent-blue/20 transition-colors">
+                            <div class="text-2xl mb-2">🎨</div>
+                            <div class="font-semibold">Figma</div>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-4 text-center hover:bg-accent-purple/20 transition-colors">
+                            <div class="text-2xl mb-2">🕹</div>
+                            <div class="font-semibold">JavaScript</div>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-4 text-center hover:bg-accent-pink/20 transition-colors">
+                            <div class="text-2xl mb-2">🌊</div>
+                            <div class="font-semibold">Tailwind</div>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-4 text-center hover:bg-accent-blue/20 transition-colors">
+                            <div class="text-2xl mb-2">📱</div>
+                            <div class="font-semibold">VS Code</div>
+                        </div>
+                         <div class="bg-gray-700 rounded-lg p-4 text-center hover:bg-accent-purple/20 transition-colors">
+                            <div class="text-2xl mb-2">🛠</div>
+                            <div class="font-semibold">Git & Github</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8">
+                Let's <span class="gradient-text">Connect</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-12">
+                Ready to bring your ideas to life? Let's discuss your next project!
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <a href="mailto:tshephetshiamo5@gmail.com" class="block bg-gray-800 rounded-xl p-6 hover:bg-gray-700 transition-colors text-center">
+                  <div class="text-4xl mb-4">📧</div>
+                 <h3 class="text-xl font-bold mb-2">Email</h3>
+                </a>
+
+                <a href="https://www.linkedin.com/in/tshiamo-tshephe-149750255" target="_blank" class="block bg-gray-800 rounded-xl p-6 hover:bg-gray-700 transition-colors text-center">
+                  <div class="text-4xl mb-4">💼</div>
+                  <h3 class="text-xl font-bold mb-2">LinkedIn</h3>
+                </a>
+
+                <a href="https://github.com/greenempress" target="_blank" class="block bg-gray-800 rounded-xl p-6 hover:bg-gray-700 transition-colors text-center">
+                 <div class="text-4xl mb-4">🐙</div>
+                 <h3 class="text-xl font-bold mb-2">GitHub</h3>
+                </a>
+            </div>
+
+            <div class="bg-gray-800 rounded-2xl p-8 mt-16">
+            <h3 class="text-2xl font-bold mb-6">Send me a message</h3>
+
+            <form action="https://formspree.io/f/xrbojvwk" method="POST" class="space-y-6">
+              <div>
+                <label for="name" class="block text-gray-300 mb-2">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name"
+               class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-blue-500 focus:ring focus:ring-blue-500/30 outline-none text-gray-100">
+               </div>
+
+    <div>
+      <label for="email" class="block text-gray-300 mb-2">Email</label>
+      <input type="email" id="email" name="email" placeholder="Your email"
+        class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-blue-500 focus:ring focus:ring-blue-500/30 outline-none text-gray-100">
+    </div>
+
+    <div>
+      <label for="message" class="block text-gray-300 mb-2">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Your message"
+        class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-blue-500 focus:ring focus:ring-blue-500/30 outline-none text-gray-100"></textarea>
+    </div>
+
+    <button type="submit"
+      class="w-full py-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-lg font-semibold text-white hover:opacity-90 transition-all">
+      Send Message
+    </button>
+  </form>
+</div>
+
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-8 px-6 border-t border-gray-700">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">
+                © 2025 Tshiamo Tshephe. Built with passion and lots of coffee ☕
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-gray-900/95');
+            } else {
+                nav.classList.remove('bg-gray-900/95');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97cc4676c4cb739f',t:'MTc1NzQ3OTUyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
