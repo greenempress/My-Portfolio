@@ -5,7 +5,7 @@ This site represents my journey as a **self-taught developer** and **aspiring so
 
 
 ## 🌐 Live Demo  
-🔗 [View Portfolio](https://your-portfolio.vercel.app)  
+🔗 [View Portfolio](https://my-portfolio-rose-xi-13.vercel.app/)  
 
 
 ## 💡 About the Project  
@@ -39,7 +39,7 @@ While building this portfolio, I practiced:
 👋 Hi, I’m **Tshiamo Tshephe** — a web designer and aspiring software engineer passionate about **creativity**, **growth**, and **innovation**.  
 
 - 💻 [GitHub](https://github.com/greenempress)  
-- 🌐 [Portfolio](https://your-portfolio.vercel.app)  
+- 🌐 [Portfolio](https://my-portfolio-rose-xi-13.vercel.app/)  
 - ✉️ **Email:** tshephetshiamo5@gmail.com  
 
 
